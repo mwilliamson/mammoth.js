@@ -51,7 +51,7 @@ test("main document is found using _rels/.rels", function() {
             "Target": "/word/document2.xml"
         })
     ]);
-    
+
     var docxFile = createFakeDocxFile({
         "word/document2.xml": testData("simple/word/document.xml"),
         "_rels/.rels": xml.writeString(relationships, relationshipNamespaces)
@@ -76,7 +76,7 @@ test("error is thrown when main document part does not exist", function() {
             "Target": "/word/document2.xml"
         })
     ]);
-    
+
     var docxFile = createFakeDocxFile({
         "_rels/.rels": xml.writeString(relationships, relationshipNamespaces)
     });
@@ -84,6 +84,36 @@ test("error is thrown when main document part does not exist", function() {
         assert.ok(false, "Expected error");
     }, function(error) {
         assert.equal(error.message, "Could not find main document part. Are you sure this is a valid .docx file?");
+    });
+});
+
+
+test("when main document part is empty then error is thrown", function() {
+    var docxFile = createFakeDocxFile({
+        "word/document.xml": '<?xml version="1.0" encoding="utf-8" ?>'
+    });
+
+    return docxReader.read(docxFile).then(function() {
+        assert.ok(false, "Expected error");
+    }, function(error) {
+        assert.equal(error.message, "Main document part is missing root element. Are you sure this is a valid .docx file?");
+    });
+});
+
+
+test("when part other than main document is empty then part is ignored", function() {
+    var docxFile = createFakeDocxFile({
+        "word/document.xml": (
+            '<?xml version="1.0" encoding="utf-8" ?>' +
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+                '<w:body/>' +
+            '</w:document>'
+        ),
+        "word/footnotes.xml": '<?xml version="1.0" encoding="utf-8" ?>'
+    });
+
+    return docxReader.read(docxFile).then(function(result) {
+        assert.deepEqual(documents.document([]), result.value);
     });
 });
 
@@ -96,7 +126,7 @@ test("part paths", {
                 "Target": "/word/document2.xml"
             })
         ]);
-        
+
         var docxFile = createFakeDocxFile({
             "word/document2.xml": " ",
             "_rels/.rels": xml.writeString(relationships, relationshipNamespaces)
@@ -105,7 +135,7 @@ test("part paths", {
             assert.equal(partPaths.mainDocument, "word/document2.xml");
         });
     },
-    
+
     "word/document.xml is used as fallback location for main document part": function() {
         var docxFile = createFakeDocxFile({
             "word/document.xml": " "
