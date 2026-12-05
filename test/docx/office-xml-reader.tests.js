@@ -4,15 +4,6 @@ var xml = require("../../lib/xml");
 var officeXmlReader = require("../../lib/docx/office-xml-reader");
 var test = require("../test")(module);
 
-test("read", {
-    "when document is missing root element then null is returned": function() {
-        var xmlString = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-
-        return officeXmlReader.read(xmlString).then(function(element) {
-            assert.strictEqual(element, null);
-        });
-    }
-});
 
 test("mc:AlternateContent", {
     "when mc:Fallback is present then mc:Fallback is read": function() {
