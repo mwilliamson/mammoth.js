@@ -46,7 +46,7 @@ test('mapped namespaces URIs are translated using map', function() {
     var namespaceMap = {
         "word": "x"
     };
-    
+
     return xmlreader.readString('<w:body xmlns:w="word"/>', namespaceMap).then(function(result) {
         assert.deepEqual(result.name, "x:body");
     });
@@ -81,5 +81,13 @@ test('error if XML is badly formed', function() {
     }, function(error) {
         assert.ok(error);
         return 1;
+    });
+});
+
+test("when document is missing root element then null is returned", function() {
+    var xmlString = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+
+    return xmlreader.readString(xmlString).then(function(element) {
+        assert.strictEqual(element, null);
     });
 });
