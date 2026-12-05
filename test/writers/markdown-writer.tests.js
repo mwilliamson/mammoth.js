@@ -330,3 +330,15 @@ test('generates correct spacing between paragraphs and lists', function() {
     writer.close("p");
     return assert.equal(writer.asString(), "Hello World\n\n- First Item\n- Second Item\n\nHello World\n\n");
 });
+
+test("HTML tag characters are escaped", function() {
+    var escaped = mdWriter._escapeMarkdown("<br/>");
+
+    assert.strictEqual(escaped, "\\<br/\\>");
+});
+
+test("HTML entity characters are escaped", function() {
+    var escaped = mdWriter._escapeMarkdown("&amp;");
+
+    assert.strictEqual(escaped, "\\&amp;");
+});

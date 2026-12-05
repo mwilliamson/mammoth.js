@@ -2,6 +2,10 @@
 
 * Clearer error message when XML document is missing root element.
 
+* Escape HTML tag and entity characters in Markdown writer. This avoids some
+  cases where source documents could inject arbitrary HTML into the converted
+  document.
+
 # 1.13.0
 
 * Replace the use of bluebird with native promises.
