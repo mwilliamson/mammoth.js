@@ -1,3 +1,7 @@
+# 1.13.1
+
+* Clearer error message when XML document is missing root element.
+
 # 1.13.0
 
 * Replace the use of bluebird with native promises.
