@@ -535,6 +535,11 @@ For instance:
   and embed the HTML into your website without sanitisation,
   this may create links that can execute arbitrary JavaScript when clicked.
 
+  Similarly, embedded style maps can be used to insert `<script>` elements and `onevent` attributes
+  that execute as soon as the HTML output is loaded.
+
+  **It is therefore strongly recommended to use an HTML sanitiser on the HTML output.**
+
 * Source documents may reference files outside of the source document.
   If, for instance, you allow users to upload source documents to a server,
   automatically convert the document into HTML on the server,
@@ -546,7 +551,7 @@ For instance:
   set `options.externalFileAccess` to `true`.
 
 * The conversion may exhibit pathological performance on certain documents:
-  it's likely possible to craft a source document that causes high CPU or memory usage.
+  it's likely possible to craft a source document that causes high CPU or memory usage, or a stack overflow.
   Depending on the performance constraints of your application and the likelihood of receiving untrusted input,
   you may wish to consider isolating any calls to Mammoth,
   such as running Mammoth in a separate thread with a timeout,
